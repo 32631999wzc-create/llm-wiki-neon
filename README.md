@@ -37,10 +37,45 @@ As you try the techniques and bring in new examples, ask your agent to update th
 
 ## Quick start
 
-1. **Get the template.** On GitHub, select **Use this template** to create a repository. Choose **Private** if you plan to store private or sensitive material. You can also download and extract a ZIP from [GitHub Releases](https://github.com/32631999wzc-create/llm-wiki-neon/releases/latest).
-2. **Open the vault in Obsidian.** For the repository or the Wallet Only download, open the local folder as a vault. For Wallet + Agent Workspace, open its `vault/` subfolder. Start with [Home](home.md) and [Index](index.md).
-3. **Connect your agent.** Open the vault folder as your agent's project. If you downloaded the workspace package, open its outer workspace folder instead. Ask the agent to read the project-root `AGENTS.md` first for workflow and write boundaries.
-4. **Start using the wiki.** Put material you want to process in `Clippings/` and ask your agent to run Ingest. You can then ask questions about the wiki or run a read-only check.
+### 1. Install Obsidian
+
+[Download Obsidian](https://obsidian.md/download) for your computer and launch it. If you use an Obsidian account, sign in under **Settings → General**. Opening a local vault works without signing in.
+
+### 2. Copy one setup prompt
+
+Paste the prompt for the setup you want into a local agent that can download files and write to your computer, such as Codex. If you prefer to set it up yourself, download [Vault Only](https://github.com/32631999wzc-create/llm-wiki-neon/releases/latest/download/llm-wiki-neon-wallet-only.zip) or [Vault + Agent Workspace](https://github.com/32631999wzc-create/llm-wiki-neon/releases/latest/download/llm-wiki-neon-wallet-agent-workspace.zip) and extract it into a new folder.
+
+#### Vault Only
+
+```text
+Help me set up LLM Wiki Neon as a standalone Obsidian vault.
+
+1. Download and extract this GitHub release ZIP into a new folder in my current workspace, or use a location I specify.
+   https://github.com/32631999wzc-create/llm-wiki-neon/releases/latest/download/llm-wiki-neon-wallet-only.zip
+2. Identify the extracted vault root. Verify that it contains home.md, index.md, AGENTS.md, schema/schema.md, and Clippings/.
+3. If you can control Obsidian on this computer, open that verified folder as a vault. Ask before overwriting files or modifying an existing vault.
+4. Tell me the absolute vault path and whether you opened it. If you cannot download, extract, or open it, tell me which step I need to complete and give me the exact URL or folder path.
+```
+
+#### Vault + Agent Workspace
+
+```text
+Help me set up LLM Wiki Neon as an agent project with a bundled Obsidian vault.
+
+1. Download and extract this GitHub release ZIP into a new folder in my current workspace, or use a location I specify.
+   https://github.com/32631999wzc-create/llm-wiki-neon/releases/latest/download/llm-wiki-neon-wallet-agent-workspace.zip
+2. Use the outer folder as the agent project. Read its AGENTS.md and confirm it points to the bundled vault/ by default. Verify vault/AGENTS.md, vault/schema/schema.md, vault/Clippings/, and vault/home.md. Read the vault's AGENTS.md for its own rules.
+3. If your tools support it, open the outer folder as the agent project and open its vault/ subfolder in Obsidian. Ask before overwriting files or modifying an existing vault.
+4. Tell me both absolute paths, what you opened, and any step I need to finish. If you cannot download or extract the ZIP, give me the download URL and tell me where to extract it.
+```
+
+For a Git-backed vault, choose **Use this template** on GitHub and clone the repository you create. Choose **Private** if it will hold private notes.
+
+### 3. Open the prepared vault
+
+In Obsidian's vault switcher, choose **Open folder as vault** if the agent hasn't already opened it. Select the folder containing `home.md`. For Vault + Agent Workspace, that is the `vault/` subfolder. Open the outer folder separately in Codex or your other agent if you haven't already.
+
+Open [Home](home.md) and [Index](index.md) to check the setup. To try your first Ingest, put a note in `Clippings/` and ask the agent to process it using the vault's `AGENTS.md`.
 
 ## Recommended Obsidian plugins and capture tools
 

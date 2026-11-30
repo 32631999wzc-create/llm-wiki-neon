@@ -1,0 +1,2 @@
+# Copy to neon.workspace.yml and change vault_path to use a different vault.
+vault_path: "./vault"

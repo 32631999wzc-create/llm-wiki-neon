@@ -1,62 +1,50 @@
 # LLM Wiki Neon
 
-An Obsidian vault template for building a durable, evidence-linked wiki with an LLM agent. Keep source material, compile useful knowledge from it, and update the same wiki as new evidence arrives.
+一个面向 **Obsidian** 与 **Codex**（及其他支持本地文件操作的 LLM Agent）的持久化、证据关联型知识库（Wiki）模板。
 
-The starter is plain Markdown and YAML. You need a file-capable agent for automated maintenance. Obsidian provides the reading and navigation interface. No community plugin or separate service is required.
+它以纯 Markdown 和 YAML 为基础，无需依赖社区插件或外部独立服务即可在 Obsidian 中浏览与导航；同时通过约定的规则文件让 Agent 协助整理资料、建立关联并持续维护知识库，让零散输入逐步沉淀为可复用的结构化知识。
 
-## Quick start
+## 核心能力
 
-1. On GitHub, choose **Use this template → Create a new repository**. Choose a private repository if you plan to add private notes. Downloading the ZIP and extracting it also works.
-2. In Obsidian, open the extracted or cloned repository folder as a vault. Open [Home](home.md) for the workflow and [Index](index.md) for the navigation entry points.
-3. Open that same folder in your agent. Tell it to read [AGENTS.md](AGENTS.md) first. Place a UTF-8 Markdown note or supported file in `Clippings/`.
-4. Ask the agent to run Ingest on that item. Review the preserved original, Source note, Wiki change, map links and update log. Then ask a question and run a read-only lint.
+- **资料摄取与沉淀（Ingest）**：导入原始材料并保留底稿，生成带来源与证据定位的注释，提炼可复用的概念、实体、方法与知识地图（Map），并维护索引与变更日志。
+- **基于证据的问答与检索（Query）**：围绕知识库中的地图、标签与注释进行检索与综合回答，标明证据依据与信息空白，并将有价值的综合分析沉淀回知识库。
+- **知识库健康检查（Lint）**：定期排查结构问题、重复内容、断链与证据缺口，辅助保持长期维护下的知识一致性。
+- **多语言与可移植性**：支持中文、英文及中英混合内容组织，采用纯文本与相对路径，便于跨设备与不同工作流迁移。
 
-## Repository layout
+## 适用人群与场景
 
-```text
-AGENTS.md             Agent entry point and write boundaries
-schema/               File layout, frontmatter and workflow rules
-Clippings/            Intake for new material
-01-Wiki/              Concepts, Entities, Methods, Maps, and update log
-02-Sources/           Text-Image and Audio-Video Source notes, plus _Originals
-03-Records/           Personal logs
-04-Projects/          Project plans
-05-Assets/            Skills, Prompts, Templates, Scripts, and Deliverables
-home.md               Vault workflow
-index.md              Vault navigation
-```
+**适用人群：**
+- 希望在 Obsidian 中构建长期知识体系，但不想把大量时间耗费在手工整理、打标签与补全索引上的研究者、开发者与写作者。
+- 习惯使用 Codex 等终端/本地 Agent 辅助处理资料，并希望 Agent 遵循明确边界与规则的人。
 
-The archive starts empty. Ingest preserves a source original and produces a Source note with identity, coverage and evidence locations. Wiki notes organize reusable knowledge by topic. They can draw on multiple sources and remain readable on their own. Maps group knowledge and Source links by primary tag.
+**适用场景：**
+- 持续收集文章、笔记、观察记录或研究资料，希望形成可追溯、可交叉引用的主题维基。
+- 需要跨多份资料做对比梳理、观点归档或阶段性复盘，并希望结果能留在知识库中持续积累。
 
-| Operation | What the agent does |
-| --- | --- |
-| **Ingest** | Verify the input, reuse existing sources where appropriate, preserve originals, synthesize Wiki notes, and maintain navigation. |
-| **Query** | Search maps, titles, aliases, tags and notes. Answer with vault-relative evidence and flag gaps. |
-| **Lint** | Inspect structure, links, duplicates and evidence. Report findings with locations. Fixes require authorization. |
+**不太适用的场景：**
+- 只需要一个纯聊天问答窗口、不想在本地维护 Markdown 文件与目录结构的用户。
 
-## Chinese-language vaults
+## 快速开始
 
-Keep the English folder names, YAML keys and enum values. Write notes, filenames, tags, map headings and queries in Simplified Chinese, Traditional Chinese, English, or a mix. Use the source language for quotes and evidence. Set common Chinese and English equivalents as aliases where they help readers find the same note. Choose one canonical spelling for each primary tag.
+1. **创建仓库**：在 GitHub 上点击 **Use this template** 创建新仓库（如需记录私人笔记或敏感资料，请选择 **Private**），或直接下载并解压 ZIP 包。
+2. **在 Obsidian 中打开**：将本地文件夹作为 **Vault** 打开，从主页与索引开始浏览与导航。
+3. **连接 Agent**：在 Agent 中打开同一项目目录，让 Agent 先读取 `AGENTS.md` 了解规则与写入边界。
+4. **开始使用**：将待整理材料放入 `Clippings/`，让 Agent 执行摄取流程，随后即可围绕知识库提问或发起检查。
 
-The [writing rules](schema/writing.md#language-and-heading-labels) define English and Chinese section labels. The [source rules](schema/types/source.md#chinese-language-sources) cover Douyin, Xiaohongshu, Bilibili, WeChat, WeChat Official Accounts and Zhihu. UTF-8 and vault-relative links keep paths portable across languages and operating systems.
+## 仓库布局
 
-## First run with a fictional clipping
+- `AGENTS.md`：Agent 入口说明与写入边界规则
+- `schema/`：文件组织、Frontmatter 与工作流规范
+- `Clippings/`：待摄取的新输入材料入口
+- `01-Wiki/`：概念、实体、方法、知识地图与更新日志
+- `02-Sources/`：文本/图文/音视频来源注释及原始底稿（`_Originals`）
+- `03-Records/`：个人记录与日志
+- `04-Projects/`：项目计划与推进内容
+- `05-Assets/`：技能、提示词、模板、脚本与交付物
+- `home.md`：工作流主入口
+- `index.md`：知识库导航入口
 
-Create `Clippings/窗台育苗观察.md` with the text below. These are fictional observations for testing the workflow.
+## 参考与许可
 
-```markdown
-# 窗台育苗观察
-
-虚构演练。播种后第 7 天，靠窗的一盘有 8 株出苗，离窗较远的一盘有 5 株出苗。两盘的温度、浇水量和种子批次没有记录，因此不能判断差异由光照引起。
-```
-
-1. **Ingest.** Ask the agent to read `AGENTS.md`, ingest that clipping, authorize a Wiki note and a map for the primary tag `园艺`, then report the paths and evidence limits.
-2. **Inspect.** Expect the original in `02-Sources/_Originals/YYYY-MM-DD/`, a Source under `02-Sources/Text-Image/YYYY-MM-DD/`, and a Wiki note under its type's monthly directory. The date is the actual ingest date. The Wiki should link to the Source, the map should link to both, `index.md` should list the new root map, and the update log should record the change. The local clipping can use a SHA-256 of the original as its Source identity.
-3. **Query.** Ask “这条记录能证明光照提高了出苗率吗？” A good answer cites the note and original and explains that the observation cannot establish causation.
-4. **Lint.** Ask in either language for a read-only check of the new entries. Verify the Source paths and dates, Wiki tag and filename, numbered sections, map links, evidence claim and update log. The Lint request should leave the vault unchanged.
-
-## Reference and license
-
-Neon adapts [Andrej Karpathy's LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) into a reusable Obsidian vault with explicit schema, evidence and review rules.
-
-Released under the [MIT License](LICENSE).
+- 本项目借鉴了 Andrej Karpathy 提出的 **LLM Wiki** 思路，将其适配为可复用的 Obsidian 知识库模板。
+- 本项目采用 **MIT License** 开源发布。

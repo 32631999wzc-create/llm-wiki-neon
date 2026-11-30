@@ -1,0 +1,77 @@
+types:
+  wiki:
+    display: Wiki
+    directory: 01-Wiki
+    subtypes:
+      entity: {display: Entity, directory: Entities}
+      concept: {display: Concept, directory: Concepts}
+      method: {display: Method, directory: Methods}
+      map: {display: Map, directory: Maps}
+  source:
+    display: Sources
+    directory: 02-Sources
+    subtypes:
+      text_image: {display: Text and image, directory: Text-Image}
+      audio_video: {display: Audio and video, directory: Audio-Video}
+  record:
+    display: Records
+    directory: 03-Records
+    subtypes:
+      log: {display: Log, directory: Logs}
+  project:
+    display: Projects
+    directory: 04-Projects
+    subtypes:
+      plan: {display: Plan, directory: ''}
+  asset:
+    display: Assets
+    directory: 05-Assets
+    subtypes:
+      skill: {display: Skill, directory: Skills}
+      prompt: {display: Prompt, directory: Prompts}
+      template: {display: Template, directory: Templates}
+      script: {display: Script, directory: Scripts}
+      deliverable: {display: Deliverable, directory: Deliverables}
+statuses:
+  wiki:
+    draft: Draft
+    pending_review: Pending review
+    verified: Verified
+    needs_review: Needs review
+  source:
+    pending: Pending
+    processing: Processing
+    processed: Processed
+    failed: Failed
+  record:
+    draft: Draft
+    recorded: Recorded
+    archived: Archived
+  project:
+    planned: Planned
+    active: Active
+    paused: Paused
+    completed: Completed
+    archived: Archived
+  asset:
+    draft: Draft
+    ready: Ready
+    deprecated: Deprecated
+platforms:
+  douyin: Douyin
+  xiaohongshu: Xiaohongshu
+  bilibili: Bilibili
+  wechat: WeChat
+  wechat_official_account: WeChat Official Accounts
+  zhihu: Zhihu
+  youtube: YouTube
+formats:
+  text: Text
+  image: Image
+  audio: Audio
+  video: Video
+  mixed: Mixed
+coverage:
+  full: All substantive content is available and preserved, with no known gap.
+  partial: Some substantive content is missing and the gaps are documented.
+  metadata_only: Only identifying metadata is available.

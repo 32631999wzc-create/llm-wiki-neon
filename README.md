@@ -1,50 +1,53 @@
 # LLM Wiki Neon
 
-一个面向 **Obsidian** 与 **Codex**（及其他支持本地文件操作的 LLM Agent）的持久化、证据关联型知识库（Wiki）模板。
+A durable, evidence-linked wiki template for **Obsidian**, **Codex**, and other LLM agents with local file access.
 
-它以纯 Markdown 和 YAML 为基础，无需依赖社区插件或外部独立服务即可在 Obsidian 中浏览与导航；同时通过约定的规则文件让 Agent 协助整理资料、建立关联并持续维护知识库，让零散输入逐步沉淀为可复用的结构化知识。
+The wiki uses plain Markdown and YAML. You can browse and navigate it in Obsidian without community plugins or a separate service. The project rules guide your agent as it organizes material, connects related notes, and maintains the wiki over time. Each round of work builds on a growing body of reusable knowledge.
 
-## 核心能力
+## Core capabilities
 
-- **资料摄取与沉淀（Ingest）**：导入原始材料并保留底稿，生成带来源与证据定位的注释，提炼可复用的概念、实体、方法与知识地图（Map），并维护索引与变更日志。
-- **基于证据的问答与检索（Query）**：围绕知识库中的地图、标签与注释进行检索与综合回答，标明证据依据与信息空白，并将有价值的综合分析沉淀回知识库。
-- **知识库健康检查（Lint）**：定期排查结构问题、重复内容、断链与证据缺口，辅助保持长期维护下的知识一致性。
-- **多语言与可移植性**：支持中文、英文及中英混合内容组织，采用纯文本与相对路径，便于跨设备与不同工作流迁移。
+- **Ingest and build knowledge.** Import new material and preserve the originals. Create Source notes with references to specific evidence, synthesize reusable knowledge into Concept, Entity, and Method notes, organize those notes in knowledge maps, and keep the index and update log current.
+- **Query with evidence.** Search maps, tags, and notes to build an answer. Cite the evidence and flag gaps. With your approval, save useful findings back to the wiki.
+- **Check wiki health with Lint.** Run periodic checks for structural problems, duplicates, broken links, and gaps in evidence. Use the findings to keep the wiki consistent as it grows.
+- **Work across languages and devices.** Organize notes in Chinese, English, or both. Plain text and relative paths make the wiki easy to move between devices and workflows.
 
-## 适用人群与场景
+## Audience and use cases
 
-**适用人群：**
-- 希望在 Obsidian 中构建长期知识体系，但不想把大量时间耗费在手工整理、打标签与补全索引上的研究者、开发者与写作者。
-- 习惯使用 Codex 等终端/本地 Agent 辅助处理资料，并希望 Agent 遵循明确边界与规则的人。
+**Who it is for**
 
-**适用场景：**
-- 持续收集文章、笔记、观察记录或研究资料，希望形成可追溯、可交叉引用的主题维基。
-- 需要跨多份资料做对比梳理、观点归档或阶段性复盘，并希望结果能留在知识库中持续积累。
+- Researchers, developers, and writers who want to build a lasting knowledge base in Obsidian and spend less time organizing notes, applying tags, and maintaining indexes by hand.
+- People who use Codex or other local agents to work with their materials and want those agents to follow clear rules and write boundaries.
 
-**不太适用的场景：**
-- 只需要一个纯聊天问答窗口、不想在本地维护 Markdown 文件与目录结构的用户。
+**Common uses**
 
-## 快速开始
+- Collect articles, notes, observations, or research materials over time and build a topic-based wiki with cross-references and traceable sources.
+- Compare multiple sources, preserve viewpoints, or review progress at intervals. Keep the results in the wiki so future work can build on them.
 
-1. **创建仓库**：在 GitHub 上点击 **Use this template** 创建新仓库（如需记录私人笔记或敏感资料，请选择 **Private**），或直接下载并解压 ZIP 包。
-2. **在 Obsidian 中打开**：将本地文件夹作为 **Vault** 打开，从主页与索引开始浏览与导航。
-3. **连接 Agent**：在 Agent 中打开同一项目目录，让 Agent 先读取 `AGENTS.md` 了解规则与写入边界。
-4. **开始使用**：将待整理材料放入 `Clippings/`，让 Agent 执行摄取流程，随后即可围绕知识库提问或发起检查。
+**Less suitable for**
 
-## 仓库布局
+- People who only need a chat interface for questions and answers and prefer to avoid maintaining local Markdown files and folders.
 
-- `AGENTS.md`：Agent 入口说明与写入边界规则
-- `schema/`：文件组织、Frontmatter 与工作流规范
-- `Clippings/`：待摄取的新输入材料入口
-- `01-Wiki/`：概念、实体、方法、知识地图与更新日志
-- `02-Sources/`：文本/图文/音视频来源注释及原始底稿（`_Originals`）
-- `03-Records/`：个人记录与日志
-- `04-Projects/`：项目计划与推进内容
-- `05-Assets/`：技能、提示词、模板、脚本与交付物
-- `home.md`：工作流主入口
-- `index.md`：知识库导航入口
+## Quick start
 
-## 参考与许可
+1. **Get the template.** On GitHub, select **Use this template** to create a repository. Choose **Private** if you plan to store private or sensitive material. You can also download and extract a ZIP from [GitHub Releases](https://github.com/32631999wzc-create/llm-wiki-neon/releases/latest).
+2. **Open the vault in Obsidian.** For the repository or the Wallet Only download, open the local folder as a vault. For Wallet + Agent Workspace, open its `vault/` subfolder. Start with [Home](home.md) and [Index](index.md).
+3. **Connect your agent.** Open the vault folder as your agent's project. If you downloaded the workspace package, open its outer workspace folder instead. Ask the agent to read the project-root `AGENTS.md` first for workflow and write boundaries.
+4. **Start using the wiki.** Put material you want to process in `Clippings/` and ask your agent to run Ingest. You can then ask questions about the wiki or run a read-only check.
 
-- 本项目借鉴了 Andrej Karpathy 提出的 **LLM Wiki** 思路，将其适配为可复用的 Obsidian 知识库模板。
-- 本项目采用 **MIT License** 开源发布。
+## Repository layout
+
+- `AGENTS.md` defines the agent entry point and write boundaries.
+- `schema/` contains the file organization, frontmatter, and workflow rules.
+- `Clippings/` holds new material awaiting processing.
+- `01-Wiki/` holds concepts, entities, methods, knowledge maps, and the update log.
+- `02-Sources/` holds Source notes for text, images, audio, and video. Preserved originals go in `_Originals/`.
+- `03-Records/` holds personal records and logs.
+- `04-Projects/` holds project plans and progress updates.
+- `05-Assets/` holds skills, prompts, templates, scripts, and deliverables.
+- `home.md` introduces the vault workflow.
+- `index.md` is the starting point for navigating the wiki.
+
+## Reference and license
+
+- LLM Wiki Neon adapts [Andrej Karpathy's LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) as a reusable Obsidian vault template.
+- The project is released under the [MIT License](LICENSE).
